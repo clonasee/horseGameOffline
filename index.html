@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>H.O.R.S.E.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- start screen -->
+    <div id="startScreen" class="screen active">
+      <h1 class="game-title">H.O.R.S.E.</h1>
+      <p class="game-substitle">
+        An arcade version of the classic basketball game HORSE.
+      </p>
+      <button id="playButton" class="primary-button">
+        <strong>PLAY</strong>
+      </button>
+    </div>
+
+    <!-- player entry screen -->
+    <div id="nameScreen" class="screen">
+      <h2>Enter Player Names</h2>
+      <div class="input-group">
+        <label>Player 1: </label>
+        <input type="text" id="playerOneInput" placeholder="Player 1" />
+      </div>
+
+      <div class="input-group">
+        <label>Player 2: </label>
+        <input type="text" id="playerTwoInput" placeholder="Player 2" />
+      </div>
+
+      <div class="rules-box">
+        <h3>How to Play</h3>
+        <ol>
+          <li>Click anywhere on the court to choose your schooting spot.</li>
+          <li>Move your mouse up and down to aim.</li>
+          <li>Click to lock your angle.</li>
+          <li>Hold and drag vertically to build power.</li>
+          <li>Release before the time runs out.</li>
+          <li>First player to spell H-O-R-S-E.</li>
+        </ol>
+      </div>
+
+      <button id="startGameButton" class="primary-button">START GAME</button>
+    </div>
+
+    <!-- game screen -->
+    <div id="gameScreen" class="screen">
+      <div id="gameLayout">
+        <!-- scoreboard -->
+        <div id="scoreboard">
+          <div class="scoreboard-top">
+            <div class="player-display" id="playerOneDisplay">PLAYER 1</div>
+
+            <div id="scoreCenter">
+              <div id="timerDisplay">15</div>
+
+              <div id="scoreboardButtons">
+                <button id="resetGameButton" class="secondary-button">
+                  Reset
+                </button>
+                <button id="helpButton" class="secondary-button">Help</button>
+              </div>
+
+              <div id="statusText">Player 1: Choose your shooting spot</div>
+            </div>
+
+            <div class="player-display" id="playerTwoDisplay">PLAYER 2</div>
+          </div>
+
+          <div class="scoreboard-bottom">
+            <div class="letters" id="playerOneLetters">_ _ _ _ _</div>
+            <div class="letters" id="playerTwoLetters">_ _ _ _ _</div>
+          </div>
+        </div>
+
+        <div id="gameMiddle">
+          <!-- court -->
+          <div id="courtContainer">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+            <div id="powerContainer">
+              <div id="powerbar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- help modal -->
+    <div id="helpModal" class="modal">
+      <div class="modal-content">
+        <h2>How to PLay</h2>
+        <ol>
+          <li>Click anywhere on the court to choose your schooting spot.</li>
+          <li>Move your mouse up and down to aim.</li>
+          <li>Click to lock your angle.</li>
+          <li>Hold and drag vertically to build power.</li>
+          <li>Release before the time runs out.</li>
+          <li>First player to spell H-O-R-S-E.</li>
+        </ol>
+        <button id="closeHelpButton" class="primary-button">
+          <strong>CLOSE</strong>
+        </button>
+      </div>
+    </div>
+
+    <!-- game over -->
+    <div id="gameOverModal" class="modal">
+      <div class="modal-content">
+        <h2 id="winnerText">Player 1 Wins!</h2>
+        <button id="newGameSameButton" class="secondary-button">
+          New Game - Same Players
+        </button>
+        <button id="newGameChangeButton" class="secondary-button">
+          New Game - Change Players
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
